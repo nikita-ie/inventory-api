@@ -55,3 +55,6 @@ PATCH /api/products/1/stock
 ```
 Status codes: 400 invalid input, 404 not found, 409 conflict (duplicate category, insufficient stock, category in use).
 
+
+## Deployment
+See [DEPLOYMENT.md](DEPLOYMENT.md).
