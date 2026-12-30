@@ -27,7 +27,7 @@ IMAGE="$REGISTRY/inventory-api:$TAG"
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 docker pull "$IMAGE"
 docker rm -f inventory-api 2>/dev/null || true
-docker run -d --name inventory-api --restart unless-stopped \
+docker run -d --name inventory-api --restart unless-stopped --log-driver=awslogs --log-opt awslogs-region=ap-southeast-2 --log-opt awslogs-group=/inventory/api --log-opt awslogs-stream=inventory-api \
   -p 127.0.0.1:8080:8080 --env-file /home/ubuntu/inventory.env "$IMAGE"
 SCRIPT
 chmod +x /usr/local/bin/deploy-inventory

@@ -118,7 +118,7 @@ resource "aws_instance" "app" {
 
   # A newer Ubuntu image should not silently replace a running server
   lifecycle {
-    ignore_changes = [ami]
+    ignore_changes = [ami, user_data]
   }
 
   tags = {
